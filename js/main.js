@@ -16,19 +16,19 @@ $('yr').textContent = new Date().getFullYear();
 /* ---------- Data ---------- */
 const P = [
   { id:'satria', name:'MS SATRIA', short:'SATRIA', full:'Sistem Administrasi Tata Usaha dan Arsip', role:'Data induk', logo:'img/satria.svg',
-    c1:'#431407', c2:'#F97316', c3:'#FFEDD5', edge:'#7C2D12', url:'https://satria.manusunangiri.sch.id',
+    c1:'#431407', c2:'#F97316', c3:'#FFEDD5', edge:'#7C2D12',
     line:'Sumber data siswa, rombel, guru, dan mapel untuk semua aplikasi, sekaligus arsip Tata Usaha.',
     feats:['Arsip siswa dan administrasi Tata Usaha','Surat bernomor otomatis, cetak PDF dengan kop','Kerja massal Excel: daftar ulang, kenaikan, kelulusan','Terhubung langsung ke aplikasi MS lainnya','Cadangan terenkripsi dan verifikasi dua langkah'] },
   { id:'siaga', name:'MS SIAGA', short:'SIAGA', full:'Sistem Informasi Absensi Guru & Anak didik', role:'Kehadiran', logo:'img/siaga.svg',
-    c1:'#042F2E', c2:'#14B8A6', c3:'#CCFBF1', edge:'#0F766E', url:'https://siaga.manusunangiri.sch.id',
+    c1:'#042F2E', c2:'#14B8A6', c3:'#CCFBF1', edge:'#0F766E',
     line:'Absen wajah di tablet, rekap otomatis, dan kabar kehadiran mingguan ke orang tua.',
     feats:['Absen wajah dengan cek wajah asli, bukan foto','Master jam, jadwal khusus, dan kalender libur','Rekap mingguan ke WhatsApp orang tua, lengkap dengan kartu gambar','Laporan Excel dan PDF per kelas atau per guru','Foto bukti absen terhapus otomatis setelah 90 hari'] },
   { id:'sakti', name:'MS SAKTI', short:'SAKTI', full:'Sistem Administrasi Keuangan Terintegrasi', role:'Keuangan', logo:'img/sakti.svg',
-    c1:'#4A0412', c2:'#E9A41E', c3:'#FDECC8', edge:'#6E061D', url:'https://sakti.manusunangiri.sch.id',
+    c1:'#4A0412', c2:'#E9A41E', c3:'#FDECC8', edge:'#6E061D',
     line:'Tagihan, pembayaran loket, tabungan siswa, serta kas dan bank sekolah dalam satu buku.',
     feats:['Tagihan per pos biaya dan per siswa','Pembayaran loket dengan kuitansi','Tabungan siswa','Kas, bank, dan laporan keuangan','Pengingat tagihan lewat WhatsApp'] },
   { id:'smart', name:'MS Smart Test', short:'Smart Test', full:'Computer Based Test', role:'Ujian', logo:'img/smart.png',
-    c1:'#0B3B1F', c2:'#4CAF50', c3:'#DCF5DD', edge:'#166534', url:'https://ujian.manusunangiri.sch.id',
+    c1:'#0B3B1F', c2:'#4CAF50', c3:'#DCF5DD', edge:'#166534',
     line:'Ujian berbasis komputer yang aman, dari bank soal sampai nilai keluar.',
     feats:['Deteksi kecurangan dan aktivitas pindah tab','Penguncian browser selama ujian','Impor soal dari Excel, termasuk rumus matematika','Pantau peserta secara langsung dari aplikasi pengawas','Laporan nilai PDF dan Excel seketika'] },
 ];
@@ -114,8 +114,6 @@ function pick(i) {
   $('pfull').textContent = p.full;
   $('pline').textContent = p.line;
   $('pfeats').innerHTML = p.feats.map((f, k) => `<li style="--i:${k}">${CHECK}<span>${esc(f)}</span></li>`).join('');
-  $('purl').textContent = new URL(p.url).host + ' →';
-  $('purl').href = p.url;
   const s = $('screen');
   s.innerHTML = `<div class="bar"><img src="${p.logo}" alt="">${esc(p.name)}<span>${esc(p.role)}</span></div>` + MOCK[p.id];
   if (!first && !reduce) {
