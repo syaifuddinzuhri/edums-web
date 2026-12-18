@@ -9,7 +9,7 @@ let gl = null;
 const hasGS = !reduce && window.gsap && window.ScrollTrigger;
 if (hasGS) { gsap.registerPlugin(ScrollTrigger); html.classList.add('gs'); }
 
-const WA = 'https://wa.me/6285648989767?text=' + encodeURIComponent('Halo, saya ingin konsultasi tentang MS Suite untuk sekolah kami.');
+const WA = 'https://wa.me/6285648989767?text=' + encodeURIComponent('Halo, saya ingin konsultasi tentang RuangMS untuk sekolah kami.');
 document.querySelectorAll('[data-wa]').forEach((a) => { a.href = WA; });
 $('yr').textContent = new Date().getFullYear();
 
@@ -87,7 +87,7 @@ $('htrack').innerHTML = FEATS.map(([pi, v, t, d]) => { const p = P[pi]; return `
   const fio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); fio.unobserve(e.target); } }), { threshold: .45 });
   document.querySelectorAll('.fcard').forEach((c) => (reduce ? c.classList.add('in') : fio.observe(c)));
 }
-const gw = ['MS Suite', 'SATRIA', 'SIAGA', 'SAKTI', 'Smart Test'].map((t) => `<span>${t}</span>`).join('');
+const gw = ['RuangMS', 'SATRIA', 'SIAGA', 'SAKTI', 'Smart Test'].map((t) => `<span>${t}</span>`).join('');
 $('giant').innerHTML = gw + gw;
 
 /* ---------- Manifesto ---------- */
@@ -359,7 +359,7 @@ function initGL() {
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(34, 1, .1, 100);
   cam.position.set(0, 3.4, 13.5); cam.lookAt(0, .5, 0);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xE9E2D3, .75));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xDCE8F8, .75));
   const key = new THREE.DirectionalLight(0xffffff, .9);
   key.position.set(4, 8, 6); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
   Object.assign(key.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 }); key.shadow.radius = 8;
@@ -407,36 +407,56 @@ function initGL() {
     });
   });
 
-  /* Perisai tengah */
-  const shieldShape = (() => {
-    const s = new THREE.Shape(), k = .06, X = (v) => (v - 32) * k, Y = (v) => -(v - 32) * k;
-    s.moveTo(X(32), Y(8)); s.lineTo(X(51), Y(14.5)); s.lineTo(X(51), Y(31));
-    s.bezierCurveTo(X(51), Y(43.5), X(42.5), Y(50.5), X(32), Y(56));
-    s.bezierCurveTo(X(21.5), Y(50.5), X(13), Y(43.5), X(13), Y(31));
-    s.lineTo(X(13), Y(14.5)); s.lineTo(X(32), Y(8)); return s;
-  })();
-  const hub = new THREE.Group(); hub.scale.setScalar(1.2); group.add(hub);
-  const shGeo = new THREE.ExtrudeGeometry(shieldShape, { depth: .3, bevelEnabled: true, bevelThickness: .1, bevelSize: .08, bevelSegments: 8, curveSegments: 24 });
-  shGeo.translate(0, 0, -.15);
-  const shMesh = new THREE.Mesh(shGeo, new THREE.MeshPhysicalMaterial({ color: 0x111518, roughness: .3, clearcoat: 1, clearcoatRoughness: .15 }));
-  shMesh.castShadow = true; hub.add(shMesh);
-  const hubTex = (() => {
-    const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
-    x.scale(8, 8);
-    const sp = new Path2D('M32 12 47.5 17.4V31C47.5 41.4 40.6 47.3 32 51.8 23.4 47.3 16.5 41.4 16.5 31V17.4Z');
-    x.fillStyle = '#FFF8EC'; x.fill(sp);
-    x.save(); x.clip(sp); x.fillStyle = '#E9E2D3'; x.fillRect(32, 0, 32, 64); x.restore();
-    const dots = [[23, 22, '#F97316'], [41, 22, '#14B8A6'], [23, 40, '#B3152F'], [41, 40, '#3FA34D']];
-    x.strokeStyle = '#111518'; x.lineWidth = 2.2; x.lineCap = 'round';
-    dots.forEach(([a, b]) => { x.beginPath(); x.moveTo(32, 31); x.lineTo(a, b); x.stroke(); });
-    dots.forEach(([a, b, col]) => { x.beginPath(); x.arc(a, b, 3.6, 0, 7); x.fillStyle = col; x.fill(); });
-    x.beginPath(); x.arc(32, 31, 4.6, 0, 7); x.fillStyle = '#F5D10C'; x.fill(); x.lineWidth = 1.6; x.stroke();
-    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t;
-  })();
-  const hubFace = new THREE.Mesh(new THREE.ShapeGeometry(shieldShape, 24), new THREE.MeshBasicMaterial({ map: hubTex }));
-  { const uv = hubFace.geometry.attributes.uv, pa = hubFace.geometry.attributes.position, s = 64 * .06;
-    for (let k = 0; k < uv.count; k++) uv.setXY(k, pa.getX(k) / s + .5, pa.getY(k) / s + .5); }
-  hubFace.position.z = .26; hubFace.scale.setScalar(.999); hub.add(hubFace);
+  /* Pojok ruang tengah (logo RuangMS): dua dinding bergradien biru–cyan, lantai 2×2 ubin warna aplikasi,
+     bola emas bercahaya melayang di atas titik temu ubin */
+  const hub = new THREE.Group(); hub.scale.setScalar(1.32); group.add(hub);
+  const room = new THREE.Group(); room.rotation.set(.5, -Math.PI / 4, 0, 'XYZ'); hub.add(room);
+  let orb = null, glow = null;
+  {
+    const lin = (c) => new THREE.Color(c).convertSRGBToLinear();
+    /* Balok bersudut membulat: bidang XY, tebal di sumbu Z */
+    const rbox = (w, h, d, r) => {
+      const g = new THREE.ExtrudeGeometry(rounded(w - 2 * r, h - 2 * r, Math.min(.06, (w - 2 * r) / 2 - .001, (h - 2 * r) / 2 - .001)),
+        { depth: Math.max(.001, d - 2 * r), bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelSegments: 5, curveSegments: 10 });
+      g.translate(0, 0, -(d - 2 * r) / 2); return g;
+    };
+    /* Gradien warna per titik sudut, dari atas ke bawah (sedikit miring) */
+    const grad = (geo, top, bot) => {
+      geo.computeBoundingBox(); const bb = geo.boundingBox, pa = geo.attributes.position;
+      const c1 = lin(top), c2 = lin(bot), tmp = new THREE.Color(), col = new Float32Array(pa.count * 3);
+      for (let k = 0; k < pa.count; k++) {
+        const ky = (pa.getY(k) - bb.min.y) / (bb.max.y - bb.min.y || 1), kx = (pa.getX(k) - bb.min.x) / (bb.max.x - bb.min.x || 1);
+        tmp.copy(c2).lerp(c1, Math.min(1, Math.max(0, ky * .8 + (1 - kx) * .2))); col.set([tmp.r, tmp.g, tmp.b], k * 3);
+      }
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); return geo;
+    };
+    const glossy = (o) => new THREE.MeshPhysicalMaterial(Object.assign({ roughness: .22, metalness: 0, clearcoat: 1, clearcoatRoughness: .08 }, o));
+    const put = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; room.add(m); return m; };
+
+    const U = .78, H = 1.55, W = 2 * U + .34, base = .14, wall = .11;
+    /* Alas terang */
+    const baseGeo = rbox(W, W, base, .05); baseGeo.rotateX(-Math.PI / 2);
+    put(baseGeo, glossy({ color: lin('#F0F9FF'), roughness: .35 }), -.08, -base / 2, -.08);
+    /* Dinding: belakang (cyan → biru tua) dan kiri (biru → cyan) */
+    const back = grad(rbox(W, H, wall, .045), '#22D3EE', '#1E3A8A');
+    put(back, glossy({ vertexColors: true }), -.08, H / 2 - base, -U - .17 + wall / 2 - .02);
+    const left = grad(rbox(W, H, wall, .045), '#3B82F6', '#06B6D4'); left.rotateY(Math.PI / 2);
+    put(left, glossy({ vertexColors: true }), -U - .17 + wall / 2 - .02, H / 2 - base, -.08);
+    /* Lantai: empat ubin aplikasi dengan celah */
+    [[0, 0, '#F97316'], [1, 0, '#14B8A6'], [0, 1, '#E11D48'], [1, 1, '#22C55E']].forEach(([a, b, c]) => {
+      const g = rbox(U * .88, U * .88, .09, .03); g.rotateX(-Math.PI / 2);
+      put(g, glossy({ color: lin(c) }), (a - .5) * U, .045, (b - .5) * U);
+    });
+    /* Bola emas + cahaya */
+    orb = put(new THREE.SphereGeometry(.17, 48, 24), new THREE.MeshPhysicalMaterial({ color: lin('#FACC15'), emissive: lin('#F59E0B'), emissiveIntensity: .55, roughness: .15, clearcoat: 1 }), 0, .4, 0);
+    const gc = document.createElement('canvas'); gc.width = gc.height = 128; const gx = gc.getContext('2d');
+    const rg = gx.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(253,224,71,.85)'); rg.addColorStop(.35, 'rgba(250,204,21,.35)'); rg.addColorStop(1, 'rgba(250,204,21,0)');
+    gx.fillStyle = rg; gx.fillRect(0, 0, 128, 128);
+    glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false }));
+    glow.scale.setScalar(1.3); room.add(glow);
+    const warm = new THREE.PointLight(0xFACC15, .9, 2.6, 2); orb.add(warm);
+    room.position.set(.05, -.3, 0);
+  }
 
   /* Partikel */
   const pts = new THREE.BufferGeometry(), N = 140, arr = new Float32Array(N * 3), cols = new Float32Array(N * 3);
@@ -490,8 +510,9 @@ function initGL() {
       const s = g === hover ? 1.14 : 1; g.scale.lerp(new THREE.Vector3(s, s, s), .15);
     });
     hub.position.y = 1.75 + Math.sin(t * 1.4) * .14 + scrollP * 1.2;
-    hub.rotation.y = Math.sin(t * .5) * .5 + mouse.x * .2 * (mouse.x < 5);
-    hub.rotation.x = Math.sin(t * .7) * .06;
+    hub.rotation.y = Math.sin(t * .5) * .18 + mouse.x * .25 * (mouse.x < 5);
+    hub.rotation.x = Math.sin(t * .7) * .04;
+    if (orb) { orb.position.y = .55 + Math.sin(t * 2) * .08; glow.position.copy(orb.position); }
     dots.rotation.y = -t * .03;
     group.rotation.x = scrollP * .35;
     if (fine && !drag) { const o = mouse.x < 5 ? hit() : null; hover = o; box.style.cursor = o ? 'pointer' : 'grab'; }

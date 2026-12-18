@@ -1,6 +1,6 @@
-# MS Suite · Company profile
+# RuangMS · Company profile
 
-Landing page statis untuk MS Suite: MS SATRIA, MS SIAGA, MS SAKTI, dan MS Smart Test.
+Landing page statis untuk RuangMS: MS SATRIA, MS SIAGA, MS SAKTI, dan MS Smart Test.
 
 - `index.html`: halaman dan gaya
 - `js/main.js`: data produk, animasi gulir, dan adegan 3D
