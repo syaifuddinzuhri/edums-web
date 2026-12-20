@@ -178,7 +178,7 @@ map.addEventListener('click', (e) => { const b = e.target.closest('.node'); lock
 
 /* ---------- Garis waktu ---------- */
 const STEPS = [
-  ['Pahami kebutuhan', 'Duduk bersama TU, bendahara, guru, dan kepala madrasah. Alur yang sudah berjalan dicatat lebih dulu.'],
+  ['Pahami kebutuhan', 'Duduk bersama TU, bendahara, guru, dan kepala sekolah. Alur yang sudah berjalan dicatat lebih dulu.'],
   ['Bangun bertahap', 'Fitur paling penting dulu, diuji dengan data contoh, lalu ditunjukkan ke pengguna sebelum lanjut.'],
   ['Pasang dengan domain sekolah', 'Aplikasi berjalan di alamat milik sekolah. Data tetap milik sekolah.'],
   ['Dampingi dan rawat', 'Pelatihan pengguna, cadangan harian, dan pembaruan saat kebutuhan berubah.'],
