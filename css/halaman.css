@@ -289,6 +289,7 @@ nav .links a{display:inline-flex;align-items:center;gap:8px}
 .end .in{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
 .end h2{font-size:clamp(30px,4vw,50px);max-width:16ch}
 .end .cta{margin:0}
+.end .btn.ghost{color:#0F1E3D}
 
 /* ---------- Kebijakan privasi ---------- */
 .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-weight:600;font-size:15px;color:var(--p3)}
