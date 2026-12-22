@@ -114,6 +114,8 @@ function pick(i) {
   $('pfull').textContent = p.full;
   $('pline').textContent = p.line;
   $('pfeats').innerHTML = p.feats.map((f, k) => `<li style="--i:${k}">${CHECK}<span>${esc(f)}</span></li>`).join('');
+  $('pmore').href = (p.id === 'smart' ? 'smart-test' : p.id) + '/';
+  $('pmore').textContent = `Selengkapnya tentang ${p.name}`;
   const s = $('screen');
   s.innerHTML = `<div class="bar"><img src="${p.logo}" alt="">${esc(p.name)}<span>${esc(p.role)}</span></div>` + MOCK[p.id];
   if (!first && !reduce) {
@@ -226,7 +228,7 @@ function onScroll(y) {
   const max = document.documentElement.scrollHeight - innerHeight;
   prog.style.setProperty('--p', Math.min(1, Math.max(0, y / (max || 1))));
   nav.classList.toggle('sc', y > 20);
-  nav.classList.toggle('hide', y > 300 && y > lastY + 2);
+  nav.classList.toggle('hide', y > 300 && y > lastY + 2 && !document.querySelector('.menu').open);
   if (y < lastY - 2) nav.classList.remove('hide');
   lastY = y;
   fab.classList.toggle('show', y > innerHeight * .8 && y < max - 500);
@@ -234,6 +236,11 @@ function onScroll(y) {
   secs2.forEach(([a, s]) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) on = a; });
   secs2.forEach(([a]) => a.classList.toggle('on', a === on));
 }
+
+/* Menu HP: tertutup setelah memilih, mengetuk di luar, menggulir, atau menekan Esc */
+const menu = document.querySelector('.menu');
+document.addEventListener('click', (e) => { if (menu.open && (!menu.contains(e.target) || e.target.closest('.panel a'))) menu.open = false; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
 
 /* ---------- Gulir halus ---------- */
 let lenis = null;

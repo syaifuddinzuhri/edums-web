@@ -6,7 +6,15 @@ Landing page statis untuk RuangMS: MS SATRIA, MS SIAGA, MS SAKTI, dan MS Smart T
 - `js/main.js`: data produk, animasi gulir, dan adegan 3D
 - `vendor/`: Three.js r128, GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.13
 - `img/`: logo aplikasi
-- `smart-test/privacy-policy.html`: kebijakan privasi aplikasi MS Smart Test, dipakai di Play Console
+- `satria/`, `siaga/`, `sakti/`, `smart-test/`: halaman produk, dengan kebijakan privasinya di folder `kebijakan-privasi/`
+- `privasi/`: daftar kebijakan privasi dan kebijakan situs ini
+- `img/bagikan/`: gambar pratinjau saat tautan dibagikan (1200x630)
+- `robots.txt`, `sitemap.xml`: untuk mesin pencari; tambahkan halaman baru ke `sitemap.xml`
+- `css/halaman.css`, `js/halaman.js`: gaya dan skrip bersama halaman produk dan privasi; halaman depan tetap memakai gaya di `index.html`
+
+Setiap halaman berupa `folder/index.html` supaya alamatnya bersih tanpa `.html`.
+
+`https://ruangms.my.id/smart-test/kebijakan-privasi` dipakai di Play Console. Jangan pindahkan foldernya tanpa mengganti alamat di sana. `smart-test/privacy-policy.html` hanya meneruskan alamat lama.
 
 Tidak perlu proses build. Unggah semua berkas apa adanya ke hosting statis, atau buka lokal lewat server sederhana:
 
