@@ -277,10 +277,13 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-go
 /* ---------- Animasi gulir ---------- */
 if (hasGS) {
   /* Pita berjalan: kecepatan ikut kecepatan gulir */
-  const track = $('track'); let mx = 0, dir = 1, boost = 0;
+  const track = $('track'); let mx = 0, dir = 1, boost = 0, w = 0, tampak = false;
+  /* Lebar diukur saat berubah saja; mengukur di setiap frame memperlambat halaman */
+  new ResizeObserver(() => { w = track.scrollWidth / 4; }).observe(track);
+  new IntersectionObserver((es) => { tampak = es[0].isIntersecting; }).observe(track.parentElement);
   ScrollTrigger.create({ onUpdate: (s) => { dir = s.direction; boost = Math.min(Math.abs(s.getVelocity()) / 120, 18); } });
   gsap.ticker.add(() => {
-    const w = track.scrollWidth / 4;
+    if (!tampak || !w) return;
     mx -= (0.6 + boost) * dir; boost *= .92;
     if (mx <= -w) mx += w; if (mx > 0) mx -= w;
     track.style.transform = `translate3d(${mx}px,0,0)`;
@@ -530,21 +533,26 @@ function initGL() {
   return ready;
 }
 
-/* ---------- Pemuat ---------- */
-const bar = document.querySelector('.loader b');
-bar.style.width = '35%';
-const glReady = reduce ? Promise.resolve(html.classList.add('nogl')) : initGL();
-const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-const done = () => {
-  if (html.classList.contains('ready')) return;
-  bar.style.width = '100%';
-  setTimeout(() => {
-    $('loader').classList.add('out'); html.classList.add('ready');
-    setTimeout(() => { $('loader').remove(); }, 1100);
-    if (hasGS) ScrollTrigger.refresh();
-  }, reduce ? 0 : 250);
-};
-Promise.all([glReady, fonts]).then(() => { bar.style.width = '80%'; done(); });
-setTimeout(done, 3500);
+/* ---------- Pemuat 3D ----------
+   Three.js besar, jadi tidak ikut memuat halaman. Layar lebar: setelah halaman selesai dan browser senggang.
+   HP: logo biasa dulu, 3D dimuat kalau areanya diketuk. */
+let gl3d = null;
+const muat3D = () => gl3d || (gl3d = new Promise((ok, gagal) => {
+  const s = document.createElement('script');
+  s.src = 'vendor/three.min.js'; s.onload = ok; s.onerror = gagal; document.head.append(s);
+}).then(initGL).then(() => {
+  if (!gl) return;
+  html.classList.add('gl3d'); $('glhint').textContent = 'Seret untuk memutar, klik logo untuk detail';
+}).catch(() => { $('glhint').textContent = ''; }));
+if (reduce) $('glhint').textContent = '';
+else if (matchMedia('(min-width: 901px)').matches) {
+  const senggang = window.requestIdleCallback || ((f) => setTimeout(f, 800));
+  const mulai = () => senggang(muat3D);
+  if (document.readyState === 'complete') mulai(); else addEventListener('load', mulai);
+} else {
+  $('glhint').textContent = 'Ketuk untuk melihat versi 3D';
+  $('gl').addEventListener('click', () => { if (!gl3d) $('glhint').textContent = 'Memuat 3D…'; muat3D(); }, { once: true });
+}
 addEventListener('load', () => hasGS && ScrollTrigger.refresh());
+if (document.fonts) document.fonts.ready.then(() => hasGS && ScrollTrigger.refresh());
 })();

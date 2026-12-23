@@ -3,15 +3,16 @@
 Landing page statis untuk RuangMS: MS SATRIA, MS SIAGA, MS SAKTI, dan MS Smart Test.
 
 - `index.html`: halaman dan gaya
-- `js/main.js`: data produk, animasi gulir, dan adegan 3D
+- `js/main.js`: data produk, animasi gulir, dan adegan 3D (Three.js baru dimuat setelah halaman selesai; di HP setelah area logo diketuk)
 - `vendor/`: Three.js r128, GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.13
+- `font/`: Plus Jakarta Sans (lisensi OFL), disimpan sendiri supaya tidak menunggu Google Fonts
 - `img/`: logo aplikasi
 - `satria/`, `siaga/`, `sakti/`, `smart-test/`: halaman produk, dengan kebijakan privasinya di folder `kebijakan-privasi/`
 - `privasi/`: daftar kebijakan privasi dan kebijakan situs ini
 - `img/bagikan/`: gambar pratinjau saat tautan dibagikan (1200x630)
 - `robots.txt`, `sitemap.xml`: untuk mesin pencari; tambahkan halaman dan gambar baru ke `sitemap.xml`, dan perbarui `lastmod` saat isi halaman berubah
 - `.htaccess`: mengarahkan `www` dan `/index.html` ke satu alamat resmi
-- `css/halaman.css`, `js/halaman.js`: gaya dan skrip bersama halaman produk dan privasi; halaman depan tetap memakai gaya di `index.html`. Naikkan angka `?v=` di tautan CSS setiap kali `halaman.css` berubah, karena browser menyimpannya 7 hari
+- `css/halaman.css`, `js/halaman.js`: gaya dan skrip bersama halaman produk dan privasi; halaman depan tetap memakai gaya di `index.html`. Naikkan angka `?v=` di tautan setiap kali `halaman.css` atau `main.js` berubah, karena browser menyimpannya 7 hari
 
 Setiap halaman berupa `folder/index.html` supaya alamatnya bersih tanpa `.html`.
 
