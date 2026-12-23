@@ -534,8 +534,20 @@ function initGL() {
 }
 
 /* ---------- Pemuat 3D ----------
-   Three.js besar, jadi tidak ikut memuat halaman. Layar lebar: setelah halaman selesai dan browser senggang.
-   HP: logo biasa dulu, 3D dimuat kalau areanya diketuk. */
+   Three.js besar, jadi tidak ikut memuat halaman; logo biasa tampil lebih dulu.
+   Layar lebar: dimuat saat pengunjung mulai bergerak (kursor, gulir, tombol), asal ada kartu grafis.
+   HP dan komputer tanpa kartu grafis: dimuat kalau areanya diklik.
+   adaGPU() jangan dipanggil saat halaman dimuat: tanpa kartu grafis, pemeriksaannya sendiri makan beberapa detik. */
+const adaGPU = () => {
+  try {
+    const g = document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true });
+    if (!g) return false;
+    const i = g.getExtension('WEBGL_debug_renderer_info');
+    const nama = String(g.getParameter(i ? i.UNMASKED_RENDERER_WEBGL : g.RENDERER));
+    const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext();
+    return !/swiftshader|llvmpipe|software|basic render/i.test(nama);
+  } catch (e) { return false; }
+};
 let gl3d = null;
 const muat3D = () => gl3d || (gl3d = new Promise((ok, gagal) => {
   const s = document.createElement('script');
@@ -545,13 +557,17 @@ const muat3D = () => gl3d || (gl3d = new Promise((ok, gagal) => {
   html.classList.add('gl3d'); $('glhint').textContent = 'Seret untuk memutar, klik logo untuk detail';
 }).catch(() => { $('glhint').textContent = ''; }));
 if (reduce) $('glhint').textContent = '';
-else if (matchMedia('(min-width: 901px)').matches) {
-  const senggang = window.requestIdleCallback || ((f) => setTimeout(f, 800));
-  const mulai = () => senggang(muat3D);
-  if (document.readyState === 'complete') mulai(); else addEventListener('load', mulai);
-} else {
-  $('glhint').textContent = 'Ketuk untuk melihat versi 3D';
+else {
+  $('glhint').textContent = (fine ? 'Klik' : 'Ketuk') + ' untuk melihat versi 3D';
   $('gl').addEventListener('click', () => { if (!gl3d) $('glhint').textContent = 'Memuat 3D…'; muat3D(); }, { once: true });
+  if (fine && matchMedia('(min-width: 901px)').matches) {
+    const tanda = ['pointermove', 'wheel', 'scroll', 'keydown'];
+    const mulai = () => {
+      tanda.forEach((t) => removeEventListener(t, mulai));
+      (window.requestIdleCallback || setTimeout)(() => { if (!gl3d && adaGPU()) muat3D(); });
+    };
+    tanda.forEach((t) => addEventListener(t, mulai, { passive: true }));
+  }
 }
 addEventListener('load', () => hasGS && ScrollTrigger.refresh());
 if (document.fonts) document.fonts.ready.then(() => hasGS && ScrollTrigger.refresh());
