@@ -505,13 +505,18 @@ function initGL() {
 
   const step = Math.PI * 2 / P.length;
   const clock = new THREE.Clock();
+  /* Pose ditahan selama gambar diam memudar (0,4 dtk), lalu semua gerak naik perlahan sampai kecepatan penuh */
+  let jalan = false, umur = 0, waktu = 0;
   const tick = () => {
     requestAnimationFrame(tick);
     if (!visible) return;
-    const t = clock.getElapsedTime();
+    const dt = Math.min(clock.getDelta(), .05);
+    if (jalan) umur += dt;
+    const u = Math.min(1, Math.max(0, (umur - .4) / 1.6)), k = u * u * (3 - 2 * u);
+    waktu += dt * k; const t = waktu;
     if (!drag) {
       if (target !== null) { const d = Math.atan2(Math.sin(target - rot), Math.cos(target - rot)); rot += d * .06; if (Math.abs(d) < .002) target = null; vel = 0; }
-      else { vel += (.004 - vel) * .02; rot += reduce ? 0 : vel; }
+      else { vel += (.004 - vel) * .02; rot += reduce ? 0 : vel * k * dt * 60; }
     }
     const R = 2.9 + scrollP * .4;
     tiles.forEach((g, i) => {
@@ -522,7 +527,7 @@ function initGL() {
       const s = g === hover ? 1.14 : 1; g.scale.lerp(new THREE.Vector3(s, s, s), .15);
     });
     hub.position.y = 1.75 + Math.sin(t * 1.4) * .14 + scrollP * 1.2;
-    hub.rotation.y = Math.sin(t * .5) * .18 + mouse.x * .25 * (mouse.x < 5);
+    hub.rotation.y = Math.sin(t * .5) * .18 + mouse.x * .25 * (mouse.x < 5) * k;
     hub.rotation.x = Math.sin(t * .7) * .04;
     if (orb) { orb.position.y = .55 + Math.sin(t * 2) * .08; glow.position.copy(orb.position); }
     dots.rotation.y = -t * .03;
@@ -531,8 +536,7 @@ function initGL() {
     renderer.render(scene, cam);
   };
   tick();
-  /* Mulai dari pose gambar diam, lalu berputar makin cepat, supaya pergantiannya tidak terlihat */
-  gl = { focus: (i) => { target = -i * step; }, mulai: () => { rot = 0; vel = 0; clock.start(); } };
+  gl = { focus: (i) => { target = -i * step; }, mulai: () => { jalan = true; } };
   return ready;
 }
 
@@ -556,7 +560,7 @@ const muat3D = () => gl3d || (gl3d = new Promise((ok, gagal) => {
   s.src = 'vendor/three.min.js'; s.onload = ok; s.onerror = gagal; document.head.append(s);
 }).then(initGL).then(() => {
   if (!gl) return;
-  gl.mulai(); html.classList.add('gl3d'); $('glhint').textContent = fine ? 'Seret untuk memutar, klik logo untuk detail' : 'Geser untuk memutar, ketuk logo untuk detail';
+  requestAnimationFrame(() => requestAnimationFrame(() => { html.classList.add('gl3d'); gl.mulai(); })); $('glhint').textContent = fine ? 'Seret untuk memutar, klik logo untuk detail' : 'Geser untuk memutar, ketuk logo untuk detail';
 }).catch(() => { $('glhint').textContent = ''; }));
 if (reduce) $('glhint').textContent = '';
 else {
