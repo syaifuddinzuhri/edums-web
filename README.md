@@ -9,8 +9,9 @@ Landing page statis untuk RuangMS: MS SATRIA, MS SIAGA, MS SAKTI, dan MS Smart T
 - `satria/`, `siaga/`, `sakti/`, `smart-test/`: halaman produk, dengan kebijakan privasinya di folder `kebijakan-privasi/`
 - `privasi/`: daftar kebijakan privasi dan kebijakan situs ini
 - `img/bagikan/`: gambar pratinjau saat tautan dibagikan (1200x630)
-- `robots.txt`, `sitemap.xml`: untuk mesin pencari; tambahkan halaman baru ke `sitemap.xml`
-- `css/halaman.css`, `js/halaman.js`: gaya dan skrip bersama halaman produk dan privasi; halaman depan tetap memakai gaya di `index.html`
+- `robots.txt`, `sitemap.xml`: untuk mesin pencari; tambahkan halaman dan gambar baru ke `sitemap.xml`, dan perbarui `lastmod` saat isi halaman berubah
+- `.htaccess`: mengarahkan `www` dan `/index.html` ke satu alamat resmi
+- `css/halaman.css`, `js/halaman.js`: gaya dan skrip bersama halaman produk dan privasi; halaman depan tetap memakai gaya di `index.html`. Naikkan angka `?v=` di tautan CSS setiap kali `halaman.css` berubah, karena browser menyimpannya 7 hari
 
 Setiap halaman berupa `folder/index.html` supaya alamatnya bersih tanpa `.html`.
 

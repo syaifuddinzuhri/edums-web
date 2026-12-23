@@ -1,0 +1,16 @@
+# Satu alamat untuk tiap halaman, supaya mesin pencari tidak melihat halaman kembar.
+# Domain sengaja tidak ditulis agar tetap berlaku setelah pindah domain.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# www ke tanpa www
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# Alamat lama kebijakan privasi Smart Test
+RewriteRule ^smart-test/privacy-policy\.html$ /smart-test/kebijakan-privasi/ [R=301,L]
+
+# /index.html ke /
+RewriteCond %{THE_REQUEST} \s/([^?\s]*/)?index\.html[?\s] [NC]
+RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+</IfModule>

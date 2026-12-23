@@ -1,13 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ruangms.my.id/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ruangms.my.id/satria/</loc><lastmod>2026-12-22</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://ruangms.my.id/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ruangms.my.id/satria/</loc><lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://ruangms.my.id/img/satria/dasbor.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/satria/profil.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/satria/surat.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/satria/excel.webp</image:loc></image:image>
+  </url>
   <url><loc>https://ruangms.my.id/satria/kebijakan-privasi/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ruangms.my.id/siaga/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ruangms.my.id/siaga/</loc><lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://ruangms.my.id/img/siaga/hadir.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/siaga/terlambat.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/siaga/kartu-mingguan.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/siaga/izin.webp</image:loc></image:image>
+  </url>
   <url><loc>https://ruangms.my.id/siaga/kebijakan-privasi/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ruangms.my.id/sakti/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ruangms.my.id/sakti/</loc><lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://ruangms.my.id/img/sakti/dasbor.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/sakti/loket.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/sakti/tabungan.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/sakti/bos.webp</image:loc></image:image>
+  </url>
   <url><loc>https://ruangms.my.id/sakti/kebijakan-privasi/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ruangms.my.id/smart-test/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ruangms.my.id/smart-test/</loc><lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://ruangms.my.id/img/smart/hp-login.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/smart/hp-soal.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/smart/hp-pindai.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/smart/hp-beranda.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/smart/soal-rumus.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/smart/pengawas.webp</image:loc></image:image>
+    <image:image><image:loc>https://ruangms.my.id/img/smart/statistik.webp</image:loc></image:image>
+  </url>
   <url><loc>https://ruangms.my.id/smart-test/kebijakan-privasi/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://ruangms.my.id/privasi/</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
