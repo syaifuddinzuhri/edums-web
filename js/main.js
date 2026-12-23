@@ -534,7 +534,7 @@ function initGL() {
 }
 
 /* ---------- Pemuat 3D ----------
-   Three.js besar, jadi tidak ikut memuat halaman; logo biasa tampil lebih dulu.
+   Three.js besar, jadi tidak ikut memuat halaman; gambar diam dari adegan yang sama (img/ruangms-3d.webp) tampil lebih dulu.
    Layar lebar: dimuat saat pengunjung mulai bergerak (kursor, gulir, tombol), asal ada kartu grafis.
    HP dan komputer tanpa kartu grafis: dimuat kalau areanya diklik.
    adaGPU() jangan dipanggil saat halaman dimuat: tanpa kartu grafis, pemeriksaannya sendiri makan beberapa detik. */
@@ -554,13 +554,14 @@ const muat3D = () => gl3d || (gl3d = new Promise((ok, gagal) => {
   s.src = 'vendor/three.min.js'; s.onload = ok; s.onerror = gagal; document.head.append(s);
 }).then(initGL).then(() => {
   if (!gl) return;
-  html.classList.add('gl3d'); $('glhint').textContent = 'Seret untuk memutar, klik logo untuk detail';
+  html.classList.add('gl3d'); $('glhint').textContent = fine ? 'Seret untuk memutar, klik logo untuk detail' : 'Geser untuk memutar, ketuk logo untuk detail';
 }).catch(() => { $('glhint').textContent = ''; }));
 if (reduce) $('glhint').textContent = '';
 else {
-  $('glhint').textContent = (fine ? 'Klik' : 'Ketuk') + ' untuk melihat versi 3D';
+  const lebar = fine && matchMedia('(min-width: 901px)').matches;
+  if (!lebar) $('glhint').textContent = 'Ketuk untuk memutar';
   $('gl').addEventListener('click', () => { if (!gl3d) $('glhint').textContent = 'Memuat 3D…'; muat3D(); }, { once: true });
-  if (fine && matchMedia('(min-width: 901px)').matches) {
+  if (lebar) {
     const tanda = ['pointermove', 'wheel', 'scroll', 'keydown'];
     const mulai = () => {
       tanda.forEach((t) => removeEventListener(t, mulai));
