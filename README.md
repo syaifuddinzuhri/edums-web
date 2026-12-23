@@ -3,7 +3,7 @@
 Landing page statis untuk RuangMS: MS SATRIA, MS SIAGA, MS SAKTI, dan MS Smart Test.
 
 - `index.html`: halaman dan gaya
-- `js/main.js`: data produk, animasi gulir, dan adegan 3D (Three.js baru dimuat saat pengunjung mulai bergerak; di HP setelah area logo diketuk)
+- `js/main.js`: data produk, animasi gulir, dan adegan 3D (gambar diam `img/ruangms-3d.webp` tampil dulu; Three.js dimuat 3 detik setelah halaman selesai, atau lebih cepat kalau pengunjung mulai bergerak. Atur lewat `JEDA`)
 - `vendor/`: Three.js r128, GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.13
 - `font/`: Plus Jakarta Sans (lisensi OFL), disimpan sendiri supaya tidak menunggu Google Fonts
 - `img/`: logo aplikasi

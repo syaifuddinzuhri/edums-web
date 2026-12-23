@@ -535,8 +535,9 @@ function initGL() {
 
 /* ---------- Pemuat 3D ----------
    Three.js besar, jadi tidak ikut memuat halaman; gambar diam dari adegan yang sama (img/ruangms-3d.webp) tampil lebih dulu.
-   Layar lebar: dimuat saat pengunjung mulai bergerak (kursor, gulir, tombol), asal ada kartu grafis.
-   HP dan komputer tanpa kartu grafis: dimuat kalau areanya diklik.
+   Dimuat sendiri setelah JEDA, asal ada kartu grafis dan mode hemat data mati.
+   Layar lebar: lebih cepat kalau pengunjung mulai bergerak (kursor, gulir, tombol).
+   Tanpa kartu grafis: dimuat kalau areanya diklik.
    adaGPU() jangan dipanggil saat halaman dimuat: tanpa kartu grafis, pemeriksaannya sendiri makan beberapa detik. */
 const adaGPU = () => {
   try {
@@ -561,14 +562,19 @@ else {
   const lebar = fine && matchMedia('(min-width: 901px)').matches;
   if (!lebar) $('glhint').textContent = 'Ketuk untuk memutar';
   $('gl').addEventListener('click', () => { if (!gl3d) $('glhint').textContent = 'Memuat 3D…'; muat3D(); }, { once: true });
-  if (lebar) {
-    const tanda = ['pointermove', 'wheel', 'scroll', 'keydown'];
-    const mulai = () => {
-      tanda.forEach((t) => removeEventListener(t, mulai));
-      (window.requestIdleCallback || setTimeout)(() => { if (!gl3d && adaGPU()) muat3D(); });
-    };
-    tanda.forEach((t) => addEventListener(t, mulai, { passive: true }));
-  }
+  /* Berputar sendiri setelah JEDA; di layar lebar lebih cepat kalau pengunjung sudah bergerak */
+  const JEDA = 3000;
+  const tanda = lebar ? ['pointermove', 'wheel', 'scroll', 'keydown'] : [];
+  let sudah = false;
+  const mulai = () => {
+    if (sudah) return; sudah = true;
+    tanda.forEach((t) => removeEventListener(t, mulai));
+    (window.requestIdleCallback || setTimeout)(() => { if (!gl3d && adaGPU()) muat3D(); });
+  };
+  tanda.forEach((t) => addEventListener(t, mulai, { passive: true }));
+  const hemat = navigator.connection && navigator.connection.saveData;
+  const hitung = () => { if (!hemat) setTimeout(mulai, JEDA); };
+  if (document.readyState === 'complete') hitung(); else addEventListener('load', hitung);
 }
 addEventListener('load', () => hasGS && ScrollTrigger.refresh());
 if (document.fonts) document.fonts.ready.then(() => hasGS && ScrollTrigger.refresh());
