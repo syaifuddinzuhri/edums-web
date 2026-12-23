@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ruangms.my.id/sitemap.xml
+Sitemap: https://edums.my.id/sitemap.xml

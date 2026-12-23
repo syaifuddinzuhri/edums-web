@@ -330,6 +330,7 @@ nav .links a{display:inline-flex;align-items:center;gap:8px}
 
 footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer .fl a{text-decoration:none;color:rgb(255 255 255/.78)}
+.fb a{color:inherit;text-underline-offset:3px}.fb a:hover{color:#fff}
 footer .fl a:hover{color:#fff;text-decoration:underline}
 
 @media(prefers-reduced-motion:reduce){

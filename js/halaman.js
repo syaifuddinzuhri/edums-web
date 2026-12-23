@@ -3,7 +3,7 @@
 'use strict';
 const $$ = (s) => [...document.querySelectorAll(s)];
 const nav = document.getElementById('nav'), prog = document.getElementById('prog'), fab = document.getElementById('fab');
-const nama = document.body.dataset.produk || 'RuangMS';
+const nama = document.body.dataset.produk || 'EduMS';
 $$('[data-wa]').forEach((a) => { a.href = 'https://wa.me/6285648989767?text=' + encodeURIComponent(`Halo, saya ingin konsultasi tentang ${nama} untuk sekolah kami.`); });
 document.getElementById('yr').textContent = new Date().getFullYear();
 

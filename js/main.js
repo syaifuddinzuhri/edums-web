@@ -9,7 +9,7 @@ let gl = null;
 const hasGS = !reduce && window.gsap && window.ScrollTrigger;
 if (hasGS) { gsap.registerPlugin(ScrollTrigger); html.classList.add('gs'); }
 
-const WA = 'https://wa.me/6285648989767?text=' + encodeURIComponent('Halo, saya ingin konsultasi tentang RuangMS untuk sekolah kami.');
+const WA = 'https://wa.me/6285648989767?text=' + encodeURIComponent('Halo, saya ingin konsultasi tentang EduMS untuk sekolah kami.');
 document.querySelectorAll('[data-wa]').forEach((a) => { a.href = WA; });
 $('yr').textContent = new Date().getFullYear();
 
@@ -87,7 +87,7 @@ $('htrack').innerHTML = FEATS.map(([pi, v, t, d]) => { const p = P[pi]; return `
   const fio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); fio.unobserve(e.target); } }), { threshold: .45 });
   document.querySelectorAll('.fcard').forEach((c) => (reduce ? c.classList.add('in') : fio.observe(c)));
 }
-const gw = ['RuangMS', 'SATRIA', 'SIAGA', 'SAKTI', 'Smart Test'].map((t) => `<span>${t}</span>`).join('');
+const gw = ['EduMS', 'SATRIA', 'SIAGA', 'SAKTI', 'Smart Test'].map((t) => `<span>${t}</span>`).join('');
 $('giant').innerHTML = gw + gw;
 
 /* ---------- Manifesto ---------- */
@@ -417,7 +417,7 @@ function initGL() {
     });
   });
 
-  /* Pojok ruang tengah (logo RuangMS): dua dinding bergradien biru–cyan, lantai 2×2 ubin warna aplikasi,
+  /* Pojok ruang tengah (logo EduMS): dua dinding bergradien biru–cyan, lantai 2×2 ubin warna aplikasi,
      bola emas bercahaya melayang di atas titik temu ubin */
   const hub = new THREE.Group(); hub.scale.setScalar(1.32); group.add(hub);
   const room = new THREE.Group(); room.rotation.set(.5, -Math.PI / 4, 0, 'XYZ'); hub.add(room);
@@ -542,7 +542,7 @@ function initGL() {
 
 /* ---------- Pemuat 3D ----------
    Langsung jalan saat halaman dibuka. Selama Three.js diunduh, gambar diam dari posisi awal yang sama
-   (img/ruangms-3d.webp) mengisi tempatnya. Tanpa kartu grafis atau saat hemat data, gambar itu tetap dipakai
+   (img/edums-3d.webp) mengisi tempatnya. Tanpa kartu grafis atau saat hemat data, gambar itu tetap dipakai
    dan 3D dimuat kalau areanya diklik. */
 const adaGPU = () => {
   try {
